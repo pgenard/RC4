@@ -1,0 +1,23 @@
+[Pseudo-Code]
+
+// Permutations
+pour i de 0 à 255
+    S[i] := i
+finpour
+
+j := 0
+pour i de 0 à 255
+    j := (j + S[i] + clé[i mod longueur_clé]) mod 256
+    échanger(S[i], S[j])
+finpour
+
+// Pseudo-Random Stream
+i := 0
+j := 0
+tant_que générer une sortie:
+    i := (i + 1) mod 256
+    j := (j + S[i]) mod 256
+    échanger(S[i], S[j])
+    octet_chiffrement = S[(S[i] + S[j]) mod 256]
+    result_chiffré = octet_chiffrement XOR octet_message
+fintant_que
